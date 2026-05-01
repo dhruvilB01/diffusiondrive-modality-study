@@ -1,0 +1,4 @@
+comparison,n,mean_diff_m,mean_diff_pct,cohens_d,wilcoxon_W,p_value,significant_at_001
+Seg_minus_RGB,32945,-0.827,-11.06,-0.208,79846789.0,0.0,True
+Flow_minus_RGB,32945,-1.2221,-16.35,-0.267,67646534.0,0.0,True
+Flow_minus_Seg,32945,-0.395,-5.94,-0.098,82637184.0,0.0,True

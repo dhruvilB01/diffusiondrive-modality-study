@@ -1,0 +1,31 @@
+# +Flow run — FlowSPADE conditioned on GT-dynamic flow. Production Stage 2 v2 checkpoint.
+# Identical controller config to rgb.yaml.
+condition: flowspade
+ckpt_path: ${CKPT_ROOT}/stage2v2_flowspade_l40s_gt-dynamic_20260424_012432/ckpt_best.pt
+output_dir: ${REPO_ROOT}/runs
+device: cuda:0
+
+steer:
+  lookahead_m: 5.0
+  wheelbase_m: 2.5
+  steer_clip: 1.0
+  smooth_alpha: 0.3
+
+speed_pid:
+  Kp: 0.5
+  Ki: 0.0
+  Kd: 0.0
+
+target_speed_max_mps: 8.33
+target_speed_min_mps: 1.0
+brake_threshold_mps: 0.3
+
+num_samples: 3
+inference_skip_factor: 1
+jpg_inject: false
+jpg_quality: 20
+
+video_fps: 20
+video_width: 1024
+video_height: 256
+log_every_tick: true

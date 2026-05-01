@@ -1,0 +1,10 @@
+comparison,n,mean_diff_m,mean_diff_pct,cohens_d,wilcoxon_W,p_value,significant_at_001,horizon_s
+Seg_minus_RGB,32945,-0.1185,-13.38,-0.236,75156453.5,0.0,True,0.5
+Flow_minus_RGB,32945,-0.2785,-31.43,-0.412,54914617.0,0.0,True,0.5
+Flow_minus_Seg,32945,-0.1599,-20.84,-0.283,69324803.0,0.0,True,0.5
+Seg_minus_RGB,32945,-0.7917,-12.38,-0.224,82262500.5,0.0,True,2.0
+Flow_minus_RGB,32945,-1.1095,-17.34,-0.275,69674766.0,0.0,True,2.0
+Flow_minus_Seg,32945,-0.3178,-5.67,-0.09,83651131.5,0.0,True,2.0
+Seg_minus_RGB,32945,-1.4728,-10.2,-0.179,80167794.0,0.0,True,4.0
+Flow_minus_RGB,32945,-2.0199,-13.99,-0.219,73206147.5,0.0,True,4.0
+Flow_minus_Seg,32945,-0.5472,-4.22,-0.066,92173245.0,0.0,True,4.0

@@ -1,0 +1,38 @@
+# RGB baseline — no fusion module. Production Stage 1 checkpoint.
+condition: rgb
+ckpt_path: ${CKPT_ROOT}/baseline-stage1-v3-20260422_155700/ckpt_best.pt
+output_dir: ${REPO_ROOT}/runs
+device: cuda:0
+
+# Pure-pursuit lateral controller (closed-loop only).
+steer:
+  lookahead_m: 5.0
+  wheelbase_m: 2.5
+  steer_clip: 1.0
+  smooth_alpha: 0.3        # low-pass filter on raw pure-pursuit output
+
+# Multi-sample DDIM
+num_samples: 3             # K trajectories per tick; selection in eval_open_loop.py
+
+# Inference protocol locked to JPG-OFF + 20 Hz (raw CARLA renders, no JPG injection).
+# JPG injection broke the SPADE conditions in pre-flight runs.
+inference_skip_factor: 1
+jpg_inject: false
+jpg_quality: 20
+
+# P-only longitudinal controller (closed-loop only)
+speed_pid:
+  Kp: 0.5
+  Ki: 0.0
+  Kd: 0.0
+
+# Safety cap. Training trajectories cover up to ~30 km/h.
+target_speed_max_mps: 8.33     # 30 km/h
+target_speed_min_mps: 1.0
+brake_threshold_mps: 0.3
+
+# Telemetry / video (closed-loop only)
+video_fps: 20
+video_width: 1024              # stitched-camera width matches model input
+video_height: 256
+log_every_tick: true

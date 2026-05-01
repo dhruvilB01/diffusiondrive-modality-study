@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Trained checkpoints (host on Google Drive — referenced from README)
+*.pt
+*.pth
+checkpoints/
+
+# Logs
+wandb/
+runs/
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Local data caches
+*.csv.gz
+data/raw/
+data/cache/
